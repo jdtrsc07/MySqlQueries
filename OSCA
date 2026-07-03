@@ -1,0 +1,7 @@
+OSCA Cake Voucher
+
+SELECT a.OSCA_Id, FullName, b.gender, b.barangay, a.Birthday, Remarks, Validity, DateEncoded, EncodedBy, DatePrinted, PrintedBy, DateVoided, VoidedBy, VoucherGUID, DateClaimed, ClaimedBy FROM osca.voucher a
+JOIN osca.osca_id b
+ON a.OSCA_Id = b.osca_id
+WHERE MONTH(a.DateEncoded) < "7"  AND YEAR(a.DateEncoded) = "2026"
+ORDER BY a.ID ASC;
